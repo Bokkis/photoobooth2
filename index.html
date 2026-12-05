@@ -15,7 +15,9 @@ body { font-family: Arial, Helvetica, sans-serif; background: #e9e4d8; color: #2
 .controls select, .controls button { font: inherit; padding: 9px 14px; border-radius: 4px; border: 0; }
 .controls select { background: #fff; color: #222; font-weight: 700; }
 .controls label.up { font-size: 13px; border: 1px solid #aaa; padding: 7px 12px; border-radius: 4px; cursor: pointer; }
-.controls input[type=file] { display: none; }
+.controls input[type=file] { color: #fff; font-size: 12px; max-width: 170px; }
+.controls input[type=file]::file-selector-button { background: #ffc921; color: #222; border: 0; border-radius: 4px; padding: 6px 10px; margin-right: 8px; font-weight: 700; cursor: pointer; }
+.controls .photo-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
 .controls button { background: #ffc921; color: #222; font-weight: 700; cursor: pointer; }
 .controls small { width: 100%; font-size: 12px; opacity: .8; }
 
@@ -199,10 +201,10 @@ body { font-family: Arial, Helvetica, sans-serif; background: #e9e4d8; color: #2
       <option value="race">13. Race Day</option>
     </select>
   </label>
-  <label class="up">Photo 1 <input type="file" accept="image/*" data-slot="0"></label>
-  <label class="up">Photo 2 <input type="file" accept="image/*" data-slot="1"></label>
-  <label class="up">Photo 3 <input type="file" accept="image/*" data-slot="2"></label>
-  <label class="up">Photo 4 <input type="file" accept="image/*" data-slot="3"></label>
+  <div class="photo-field">Photo 1 <input type="file" accept="image/*" data-slot="0"></div>
+  <div class="photo-field">Photo 2 <input type="file" accept="image/*" data-slot="1"></div>
+  <div class="photo-field">Photo 3 <input type="file" accept="image/*" data-slot="2"></div>
+  <div class="photo-field">Photo 4 <input type="file" accept="image/*" data-slot="3"></div>
   <button id="printBtn">Print (4 copies)</button>
   <small>Pick a template, upload the 4 photos (they stay when you switch templates), then print at 100% scale, landscape, no margins, background graphics on.</small>
 </div>
@@ -341,16 +343,22 @@ function render(key) {
 
 document.getElementById('tplSelect').addEventListener('change', e => render(e.target.value));
 
+// Load each chosen photo as embedded data (works in previews and print).
+// Pictures are updated in every copy of the strip, and kept when the template changes.
 document.querySelectorAll('input[type=file]').forEach(input => {
   input.addEventListener('change', () => {
-    const file = input.files[0];
+    const file = input.files && input.files[0];
     if (!file) return;
-    const slot = input.dataset.slot;
-    photos[slot] = URL.createObjectURL(file);
-    document.querySelectorAll(`.pic[data-slot="${slot}"]`).forEach(pic => {
-      pic.style.backgroundImage = `url(${photos[slot]})`;
-      pic.classList.add('filled');
-    });
+    const reader = new FileReader();
+    reader.onload = () => {
+      const slot = input.dataset.slot;
+      photos[slot] = reader.result;
+      document.querySelectorAll(`.pic[data-slot="${slot}"]`).forEach(pic => {
+        pic.style.backgroundImage = `url("${reader.result}")`;
+        pic.classList.add('filled');
+      });
+    };
+    reader.readAsDataURL(file);
   });
 });
 
