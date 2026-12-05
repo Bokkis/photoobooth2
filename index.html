@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yuval Trucking Christmas Party 2026 - Photobooth Strip</title>
 <style>
-@page { size: 8.5in 5.5in landscape; margin: 0; }
+@page { size: 14in 8.5in landscape; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { font-family: Arial, Helvetica, sans-serif; background: #e7e2d6; color: #222; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -19,15 +19,15 @@ body { font-family: Arial, Helvetica, sans-serif; background: #e7e2d6; color: #2
 .controls small { width: 100%; font-size: 12px; opacity: .8; }
 
 /* Half-sheet: 8.5in x 5.5in, four 2in-wide strips */
-.sheet { width: 8.5in; height: 5.5in; margin: 16px auto 40px; display: grid; grid-template-columns: repeat(4, 2in); justify-content: center; overflow: hidden; background: #fff; box-shadow: 0 12px 36px rgba(0,0,0,.22); }
+.sheet { width: 14in; height: 8.5in; margin: 16px auto 40px; display: grid; grid-template-columns: repeat(4, 3.5in); justify-content: center; overflow: hidden; background: #fff; box-shadow: 0 12px 36px rgba(0,0,0,.22); }
 
 /* One strip: 2in x 5.5in */
 .strip {
-  position: relative; width: 2in; height: 5.5in; overflow: hidden;
+  position: relative; width: 3.5in; height: 8.5in; overflow: hidden;
   background: #144a2b url("christmas-strip-bg.svg") center / cover no-repeat;
   color: #fff6dc;
   display: flex; flex-direction: column; align-items: center;
-  padding: .2in .16in .14in;
+  padding: .3in .28in .26in;
 }
 /* gold double border */
 .strip::before { content: ""; position: absolute; inset: .07in; border: .9px solid #e0b04a; border-radius: 3px; pointer-events: none; z-index: 1; }
@@ -37,22 +37,22 @@ body { font-family: Arial, Helvetica, sans-serif; background: #e7e2d6; color: #2
 
 /* Header */
 .head { position: relative; z-index: 3; width: 100%; text-align: center; margin-top: .14in; }
-.ribbon { display: inline-block; background: linear-gradient(180deg, #d9362b, #a81d17); color: #fff6dc; font-family: Georgia, 'Times New Roman', serif; font-size: 6.5px; letter-spacing: .26em; padding: 3px 9px; border-radius: 2px; box-shadow: 0 1px 0 #6e120d, inset 0 0 0 1px rgba(224,176,74,.7); }
-.title { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 15px; letter-spacing: .04em; color: #f5cf6b; margin-top: 6px; text-shadow: 0 1px 0 #6e120d, 0 2px 4px rgba(0,0,0,.35); line-height: 1; }
-.script { font-family: 'Brush Script MT', 'Segoe Script', cursive; font-size: 16px; color: #fff6dc; margin-top: 2px; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
-.company { font-size: 6.5px; letter-spacing: .24em; color: #f5cf6b; margin-top: 3px; font-weight: 700; }
+.ribbon { display: inline-block; background: linear-gradient(180deg, #d9362b, #a81d17); color: #fff6dc; font-family: Georgia, 'Times New Roman', serif; font-size: 12px; letter-spacing: .24em; padding: 5px 14px; border-radius: 2px; box-shadow: 0 1px 0 #6e120d, inset 0 0 0 1px rgba(224,176,74,.7); }
+.title { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 30px; letter-spacing: .03em; color: #f5cf6b; margin-top: 10px; text-shadow: 0 1px 0 #6e120d, 0 2px 4px rgba(0,0,0,.35); line-height: 1; }
+.script { font-family: 'Brush Script MT', 'Segoe Script', cursive; font-size: 30px; color: #fff6dc; margin-top: 4px; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.company { font-size: 12px; letter-spacing: .28em; color: #f5cf6b; margin-top: 4px; font-weight: 700; }
 
 /* Photos: red-and-gold mats with cream centers */
-.frames { position: relative; z-index: 3; width: 100%; margin-top: .09in; display: flex; flex-direction: column; align-items: center; gap: .07in; }
-.frame { position: relative; width: 100%; height: .9in; padding: 3px; background: linear-gradient(135deg, #f5cf6b, #b8862b 50%, #f5cf6b); border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,.35); }
+.frames { position: relative; z-index: 3; width: 100%; flex: 1; min-height: 0; margin: .08in 0; display: grid; grid-template-columns: 1fr; grid-template-rows: repeat(4, 1fr); gap: .1in; }
+.frame { position: relative; width: 100%; flex: 1; min-height: 0; padding: 3px; background: linear-gradient(135deg, #f5cf6b, #b8862b 50%, #f5cf6b); border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,.35); }
 .frame::after { content: ""; position: absolute; inset: 3px; border: .5px solid #7a1212; border-radius: 2px; pointer-events: none; }
 .pic { position: relative; width: 100%; height: 100%; background-color: #0f2a1a; background-position: center; background-size: cover; background-repeat: no-repeat; display: flex; align-items: center; justify-content: center; font-size: 6.5px; letter-spacing: .14em; font-weight: 700; color: #f5cf6b; border-radius: 2px; }
 .pic.filled { font-size: 0; }
 
 /* Footer */
 .foot { position: relative; z-index: 3; margin-top: auto; width: 100%; text-align: center; }
-.foot .msg { font-family: Georgia, serif; font-style: italic; font-size: 9px; color: #fff6dc; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
-.foot .tag { display: block; font-size: 5.5px; letter-spacing: .26em; color: #f5cf6b; margin-top: 3px; font-weight: 700; }
+.foot .msg { font-family: Georgia, serif; font-style: italic; font-size: 16px; color: #fff6dc; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.foot .tag { display: block; font-size: 10px; letter-spacing: .26em; color: #f5cf6b; margin-top: 3px; font-weight: 700; }
 
 @media print {
   .controls { display: none !important; }
