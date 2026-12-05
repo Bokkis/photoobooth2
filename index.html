@@ -3,176 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yuval Trucking - Photobooth Strip (10 Templates)</title>
+<title>Yuval Trucking Christmas Party 2026 - Photobooth Strip</title>
 <style>
 @page { size: 8.5in 5.5in landscape; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { font-family: Arial, Helvetica, sans-serif; background: #e9e4d8; color: #222; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Arial, Helvetica, sans-serif; background: #e7e2d6; color: #222; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
 /* Controls (screen only) */
-.controls { padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #222; color: #fff; }
-.controls select, .controls button { font: inherit; padding: 9px 14px; border-radius: 4px; border: 0; }
-.controls select { background: #fff; color: #222; font-weight: 700; }
-.controls label.up { font-size: 13px; border: 1px solid #aaa; padding: 7px 12px; border-radius: 4px; cursor: pointer; }
-.controls input[type=file] { color: #fff; font-size: 12px; max-width: 170px; }
-.controls input[type=file]::file-selector-button { background: #ffc921; color: #222; border: 0; border-radius: 4px; padding: 6px 10px; margin-right: 8px; font-weight: 700; cursor: pointer; }
-.controls .photo-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
-.controls button { background: #ffc921; color: #222; font-weight: 700; cursor: pointer; }
+.controls { padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; background: #14402a; color: #fff6dc; }
+.photo-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.photo-field input[type=file] { color: #fff6dc; font-size: 11px; max-width: 170px; }
+.photo-field input[type=file]::file-selector-button { background: #e0b04a; color: #14402a; border: 0; border-radius: 4px; padding: 5px 9px; margin-right: 6px; font-weight: 700; cursor: pointer; }
+.controls button { font: inherit; background: #e0b04a; color: #14402a; border: 0; border-radius: 4px; padding: 10px 18px; font-weight: 700; cursor: pointer; }
 .controls small { width: 100%; font-size: 12px; opacity: .8; }
 
 /* Half-sheet: 8.5in x 5.5in, four 2in-wide strips */
-.sheet { width: 8.5in; height: 5.5in; margin: 16px auto 40px; display: grid; grid-template-columns: repeat(4, 2in); justify-content: center; overflow: hidden; box-shadow: 0 12px 36px rgba(0,0,0,.25); background: #fff; }
+.sheet { width: 8.5in; height: 5.5in; margin: 16px auto 40px; display: grid; grid-template-columns: repeat(4, 2in); justify-content: center; overflow: hidden; background: #fff; box-shadow: 0 12px 36px rgba(0,0,0,.22); }
 
-/* Shared strip shell: 2in x 5.5in */
-.strip { width: 2in; height: 5.5in; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: .14in; }
-.inner { position: relative; z-index: 3; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; }
-.head { text-align: center; line-height: 1; margin-top: .04in; width: 100%; }
-.frame { position: relative; width: 100%; height: .92in; margin-top: .08in; flex: none; padding: 3px; }
-.pic { width: 100%; height: 100%; background: center / contain no-repeat; display: flex; align-items: center; justify-content: center; font-size: 7px; letter-spacing: .1em; font-weight: 700; }
-.pic.filled { font-size: 0; }
-.foot { margin-top: auto; text-align: center; width: 100%; }
+/* One strip: 2in x 5.5in */
+.strip {
+  position: relative; width: 2in; height: 5.5in; overflow: hidden;
+  background: #144a2b url("christmas-strip-bg.svg") center / cover no-repeat;
+  color: #fff6dc;
+  display: flex; flex-direction: column; align-items: center;
+  padding: .2in .16in .14in;
+}
+/* gold double border */
+.strip::before { content: ""; position: absolute; inset: .07in; border: .9px solid #e0b04a; border-radius: 3px; pointer-events: none; z-index: 1; }
+.strip::after  { content: ""; position: absolute; inset: .1in; border: .4px solid rgba(224,176,74,.5); border-radius: 2px; pointer-events: none; z-index: 1; }
+
 .deco { position: absolute; pointer-events: none; z-index: 2; }
-.bg-layer { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 
-/* ===== 1. CHRISTMAS ===== */
-.t-xmas { background: linear-gradient(180deg, #1e6b3a 0%, #14502a 58%, #8b1a1a 100%); color: #fff3d6; }
-.t-xmas .title { font-family: 'Arial Black', Impact, sans-serif; font-size: 13px; letter-spacing: .08em; color: #ffc921; margin-top: 4px; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
-.t-xmas .kick { font-size: 6.5px; letter-spacing: .3em; font-weight: 700; color: #fff3d6; }
-.t-xmas .script { font-family: 'Brush Script MT', 'Segoe Script', cursive; font-size: 15px; color: #fff3d6; margin-top: 2px; }
-.t-xmas .frame { background: #ffc921; }
-.t-xmas .pic { background-color: #1a1a1a; color: #ffc921; }
-.t-xmas .msg { font-family: Georgia, serif; font-style: italic; font-size: 9.5px; color: #fff3d6; }
-.t-xmas .tag { display: block; font-size: 6px; letter-spacing: .26em; color: #ffc921; margin-top: 3px; font-weight: 700; }
+/* Header */
+.head { position: relative; z-index: 3; width: 100%; text-align: center; margin-top: .14in; }
+.ribbon { display: inline-block; background: linear-gradient(180deg, #d9362b, #a81d17); color: #fff6dc; font-family: Georgia, 'Times New Roman', serif; font-size: 6.5px; letter-spacing: .26em; padding: 3px 9px; border-radius: 2px; box-shadow: 0 1px 0 #6e120d, inset 0 0 0 1px rgba(224,176,74,.7); }
+.title { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 15px; letter-spacing: .04em; color: #f5cf6b; margin-top: 6px; text-shadow: 0 1px 0 #6e120d, 0 2px 4px rgba(0,0,0,.35); line-height: 1; }
+.script { font-family: 'Brush Script MT', 'Segoe Script', cursive; font-size: 16px; color: #fff6dc; margin-top: 2px; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.company { font-size: 6.5px; letter-spacing: .24em; color: #f5cf6b; margin-top: 3px; font-weight: 700; }
 
-/* ===== 2. SITE DUTY ===== */
-.t-site { background: #1c1c1c; color: #ffc921; }
-.t-site .title { font-family: 'Arial Black', Impact, sans-serif; font-size: 16px; letter-spacing: .06em; color: #ffc921; margin-top: 3px; }
-.t-site .kick { font-size: 6.5px; letter-spacing: .28em; color: #fff; font-weight: 700; }
-.t-site .sub { font-size: 6.5px; letter-spacing: .2em; color: #ffc921; margin-top: 3px; }
-.t-site .head { margin-top: .32in; }
-.t-site .frame { background: #ffc921; border: 1px solid #111; }
-.t-site .pic { background-color: #2a2a2a; color: #ffc921; }
-.t-site .foot { margin-bottom: .24in; }
-.t-site .msg { display: inline-block; background: #ffc921; color: #111; font-weight: 700; font-size: 8px; letter-spacing: .08em; padding: 3px 8px; }
-.t-site .tag { display: block; font-size: 5.5px; letter-spacing: .24em; color: #fff; margin-top: 3px; }
+/* Photos: red-and-gold mats with cream centers */
+.frames { position: relative; z-index: 3; width: 100%; margin-top: .09in; display: flex; flex-direction: column; align-items: center; gap: .07in; }
+.frame { position: relative; width: 100%; height: .9in; padding: 3px; background: linear-gradient(135deg, #f5cf6b, #b8862b 50%, #f5cf6b); border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,.35); }
+.frame::after { content: ""; position: absolute; inset: 3px; border: .5px solid #7a1212; border-radius: 2px; pointer-events: none; }
+.pic { position: relative; width: 100%; height: 100%; background-color: #0f2a1a; background-position: center; background-size: contain; background-repeat: no-repeat; display: flex; align-items: center; justify-content: center; font-size: 6.5px; letter-spacing: .14em; font-weight: 700; color: #f5cf6b; border-radius: 2px; }
+.pic.filled { font-size: 0; }
 
-/* ===== 3. FUN (Mario style) ===== */
-.t-fun { background: linear-gradient(180deg, #7fd0ff 0%, #d8f3ff 100%); color: #222; }
-.t-fun .title { font-family: 'Arial Black', Impact, sans-serif; font-size: 14px; text-transform: uppercase; }
-.t-fun .title span { display: inline-block; text-shadow: 0 1px 0 #222, 1px 0 0 #222, -1px 0 0 #222, 0 -1px 0 #222, 0 2px 0 #222; }
-.c1 { color: #e52521; } .c2 { color: #fbd000; } .c3 { color: #049cd8; } .c4 { color: #43b047; }
-.t-fun .sub { display: inline-block; margin-top: 3px; background: #e52521; color: #fff; font-size: 7px; letter-spacing: .14em; padding: 2px 6px; border: 1px solid #fff; border-radius: 3px; }
-.t-fun .head { margin-top: .12in; }
-.t-fun .frame { background: #fff; border: 1px solid #222; box-shadow: 0 2px 0 #222; }
-.t-fun .pic { background-color: #cfe9f7; color: #5c2e0c; }
-.t-fun .msg { display: inline-block; background: #fff; color: #222; font-size: 7.5px; letter-spacing: .06em; padding: 3px 7px; border: 1px solid #222; border-radius: 3px; }
-.t-fun .tag { display: block; font-size: 5.5px; letter-spacing: .2em; color: #fff; margin-top: 3px; text-shadow: 0 1px 1px #000; }
-
-/* ===== 4. NEON NIGHT ===== */
-.t-neon { background: #0a0716; color: #ff4fd8; }
-.t-neon .grid { background-image: linear-gradient(rgba(0,255,255,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,255,.18) 1px, transparent 1px); background-size: 16px 16px; }
-.t-neon .title { font-family: 'Arial Black', Impact, sans-serif; font-size: 14px; letter-spacing: .1em; color: #fff; text-shadow: 0 0 4px #ff4fd8, 0 0 10px #ff4fd8; margin-top: 4px; }
-.t-neon .kick { font-size: 6.5px; letter-spacing: .3em; color: #00f0ff; text-shadow: 0 0 5px #00f0ff; }
-.t-neon .sub { font-size: 6.5px; letter-spacing: .2em; color: #00f0ff; margin-top: 3px; }
-.t-neon .frame { background: #0a0716; border: 1.5px solid #00f0ff; box-shadow: 0 0 6px #00f0ff; }
-.t-neon .pic { background-color: #14102a; color: #00f0ff; }
-.t-neon .msg { font-size: 8px; color: #ff4fd8; letter-spacing: .12em; text-shadow: 0 0 6px #ff4fd8; }
-.t-neon .tag { display: block; font-size: 5.5px; letter-spacing: .24em; color: #00f0ff; margin-top: 3px; }
-
-/* ===== 5. CLASSIC POLAROID ===== */
-.t-classic { background: #f7f4ee; color: #333; }
-.t-classic .title { font-family: Georgia, 'Times New Roman', serif; font-size: 14px; letter-spacing: .14em; color: #222; margin-top: 4px; }
-.t-classic .kick { font-size: 6px; letter-spacing: .3em; color: #777; }
-.t-classic .sub { font-family: Georgia, serif; font-style: italic; font-size: 8px; color: #555; margin-top: 3px; }
-.t-classic .frame { background: #fff; border: 1px solid #ddd; box-shadow: 0 1px 3px rgba(0,0,0,.15); padding: 4px; }
-.t-classic .pic { background-color: #ececec; color: #888; }
-.t-classic .msg { font-family: Georgia, serif; font-style: italic; font-size: 8.5px; color: #444; }
-.t-classic .tag { display: block; font-size: 5.5px; letter-spacing: .24em; color: #888; margin-top: 3px; }
-
-/* ===== 6. BLUEPRINT ===== */
-.t-blue { background: #1f4e8c; color: #e8f2ff; }
-.t-blue .grid { background-image: linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px); background-size: 12px 12px; }
-.t-blue .title { font-family: 'Courier New', monospace; font-weight: 700; font-size: 13px; letter-spacing: .1em; color: #fff; margin-top: 4px; }
-.t-blue .kick { font-family: 'Courier New', monospace; font-size: 6px; letter-spacing: .24em; color: #cfe3ff; }
-.t-blue .sub { font-family: 'Courier New', monospace; font-size: 6.5px; letter-spacing: .14em; color: #ffd26b; margin-top: 3px; }
-.t-blue .frame { background: #fff; border: 1px solid #fff; padding: 3px; }
-.t-blue .pic { background-color: #17365f; color: #cfe3ff; font-family: 'Courier New', monospace; }
-.t-blue .msg { font-family: 'Courier New', monospace; font-size: 7.5px; color: #fff; border-top: 1px solid #cfe3ff; border-bottom: 1px solid #cfe3ff; padding: 2px 0; }
-.t-blue .tag { display: block; font-family: 'Courier New', monospace; font-size: 5.5px; letter-spacing: .18em; color: #cfe3ff; margin-top: 3px; }
-
-/* ===== 7. BLACK & GOLD GALA ===== */
-.t-gold { background: linear-gradient(180deg, #0d0d0d, #1a1408 60%, #0d0d0d); color: #d4af37; }
-.t-gold .frame { background: linear-gradient(135deg, #f1d88a, #b8862b 50%, #f1d88a); padding: 3px; }
-.t-gold .pic { background-color: #111; color: #d4af37; }
-.t-gold .title { font-family: Georgia, 'Times New Roman', serif; font-size: 14px; letter-spacing: .2em; color: #e9c46a; margin-top: 4px; }
-.t-gold .kick { font-family: Georgia, serif; font-size: 6px; letter-spacing: .34em; color: #b8862b; }
-.t-gold .sub { font-family: Georgia, serif; font-style: italic; font-size: 8px; color: #f1d88a; margin-top: 3px; }
-.t-gold .rule { width: .5in; height: 1px; background: #d4af37; margin: 4px auto 0; }
-.t-gold .msg { font-family: Georgia, serif; font-size: 8px; letter-spacing: .2em; color: #e9c46a; }
-.t-gold .tag { display: block; font-size: 5.5px; letter-spacing: .3em; color: #8a6a22; margin-top: 3px; }
-
-/* ===== 8. NEW YEAR COUNTDOWN ===== */
-.t-ny { background: linear-gradient(180deg, #0b1b3d, #142c5e); color: #e8edf5; }
-.t-ny .title { font-family: Georgia, serif; font-size: 13px; letter-spacing: .16em; color: #fff; margin-top: 4px; }
-.t-ny .kick { font-size: 6px; letter-spacing: .3em; color: #c0c8d8; }
-.t-ny .countdown { font-family: 'Courier New', monospace; font-size: 15px; color: #ffd76b; margin-top: 4px; letter-spacing: .08em; }
-.t-ny .sub { font-size: 6.5px; letter-spacing: .2em; color: #c0c8d8; margin-top: 3px; }
-.t-ny .frame { background: #f3f5fa; padding: 3px; border-radius: 2px; }
-.t-ny .pic { background-color: #1d3566; color: #c0c8d8; }
-.t-ny .msg { font-size: 8px; color: #ffd76b; letter-spacing: .12em; }
-.t-ny .tag { display: block; font-size: 5.5px; letter-spacing: .24em; color: #c0c8d8; margin-top: 3px; }
-
-/* ===== 9. RETRO DINER ===== */
-.t-diner { background: #fbf6ea; color: #c8102e; }
-.t-diner .checker { background-image: linear-gradient(45deg, #111 25%, transparent 25%), linear-gradient(-45deg, #111 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #111 75%), linear-gradient(-45deg, transparent 75%, #111 75%); background-size: 10px 10px; background-position: 0 0, 0 5px, 5px -5px, -5px 0; }
-.t-diner .title { font-family: 'Arial Black', Impact, sans-serif; font-size: 14px; letter-spacing: .04em; color: #c8102e; margin-top: 6px; text-transform: uppercase; }
-.t-diner .kick { font-size: 6px; letter-spacing: .3em; color: #111; font-weight: 700; }
-.t-diner .sub { display: inline-block; background: #c8102e; color: #fff; font-size: 6.5px; letter-spacing: .14em; padding: 2px 6px; margin-top: 4px; }
-.t-diner .frame { background: #111; padding: 4px; }
-.t-diner .pic { background-color: #f2e5c8; color: #111; }
-.t-diner .msg { font-family: 'Arial Black', Impact, sans-serif; font-size: 8px; color: #111; letter-spacing: .08em; }
-.t-diner .tag { display: block; font-size: 5.5px; letter-spacing: .24em; color: #c8102e; margin-top: 3px; font-weight: 700; }
-
-/* ===== 10. FROST ===== */
-.t-frost { background: linear-gradient(180deg, #e8f6ff 0%, #bfe3f5 100%); color: #1d3a4d; }
-.t-frost .title { font-family: 'Trebuchet MS', Arial, sans-serif; font-size: 13px; letter-spacing: .12em; color: #1d3a4d; margin-top: 4px; }
-.t-frost .kick { font-size: 6px; letter-spacing: .3em; color: #3c7a96; }
-.t-frost .sub { font-size: 6.5px; letter-spacing: .18em; color: #3c7a96; margin-top: 3px; }
-.t-frost .frame { background: #fff; border: 1px solid #9fd3ea; border-radius: 6px; padding: 4px; box-shadow: 0 2px 6px rgba(29,58,77,.15); }
-.t-frost .pic { background-color: #d7eef9; color: #3c7a96; border-radius: 3px; }
-.t-frost .msg { font-size: 8px; color: #1d3a4d; letter-spacing: .08em; }
-.t-frost .tag { display: block; font-size: 5.5px; letter-spacing: .22em; color: #3c7a96; margin-top: 3px; }
-
-/* ===== 11. ALMAS RESCUE TEAM ===== */
-.t-rescue { background: linear-gradient(180deg, #1b2a41, #0f1a2b); color: #fff; }
-.t-rescue .title { font-family: 'Arial Black', Impact, sans-serif; font-size: 14px; letter-spacing: .06em; color: #ff6a00; margin-top: 4px; }
-.t-rescue .kick { font-size: 6.5px; letter-spacing: .3em; color: #fff; font-weight: 700; }
-.t-rescue .sub { font-size: 6.5px; letter-spacing: .16em; color: #cfe0f5; margin-top: 3px; }
-.t-rescue .frame { background: #ff6a00; border: 1px solid #fff; }
-.t-rescue .pic { background-color: #22344f; color: #fff; }
-.t-rescue .msg { display: inline-block; background: #fff; color: #0f1a2b; font-weight: 700; font-size: 7.5px; letter-spacing: .08em; padding: 3px 8px; }
-.t-rescue .tag { display: block; font-size: 5.5px; letter-spacing: .22em; color: #cfe0f5; margin-top: 3px; }
-
-/* ===== 12. ALMAS MOTOR POOL ===== */
-.t-motor { background: linear-gradient(180deg, #2b2f33, #1a1d20); color: #ffd21f; }
-.t-motor .title { font-family: 'Arial Black', Impact, sans-serif; font-size: 14px; letter-spacing: .06em; color: #ffd21f; margin-top: 4px; }
-.t-motor .kick { font-size: 6.5px; letter-spacing: .28em; color: #fff; font-weight: 700; }
-.t-motor .sub { font-family: 'Courier New', monospace; font-size: 6.5px; letter-spacing: .14em; color: #cfd4da; margin-top: 3px; }
-.t-motor .frame { background: #ffd21f; border: 1px solid #111; }
-.t-motor .pic { background-color: #3a3f44; color: #ffd21f; }
-.t-motor .msg { font-family: 'Courier New', monospace; font-weight: 700; font-size: 8px; color: #ffd21f; border: 1px solid #ffd21f; padding: 2px 6px; letter-spacing: .08em; }
-.t-motor .tag { display: block; font-size: 5.5px; letter-spacing: .2em; color: #cfd4da; margin-top: 3px; }
-
-/* ===== 13. RACE DAY (generic racing theme) ===== */
-.t-race { background: linear-gradient(180deg, #d62828, #8f1414); color: #fff; }
-.t-race .title { font-family: 'Arial Black', Impact, sans-serif; font-size: 15px; font-style: italic; letter-spacing: .04em; color: #fff; margin-top: 6px; text-shadow: 0 2px 0 #111; }
-.t-race .kick { font-size: 6.5px; letter-spacing: .3em; color: #fff; font-weight: 700; }
-.t-race .sub { display: inline-block; background: #111; color: #fff; font-size: 6.5px; letter-spacing: .16em; padding: 2px 6px; margin-top: 4px; }
-.t-race .frame { background: #fff; border: 1px solid #111; }
-.t-race .pic { background-color: #222; color: #fff; }
-.t-race .msg { font-family: 'Arial Black', Impact, sans-serif; font-size: 8px; color: #111; background: #fff; padding: 2px 7px; letter-spacing: .08em; }
-.t-race .tag { display: block; font-size: 5.5px; letter-spacing: .22em; color: #fff; margin-top: 3px; }
+/* Footer */
+.foot { position: relative; z-index: 3; margin-top: auto; width: 100%; text-align: center; }
+.foot .msg { font-family: Georgia, serif; font-style: italic; font-size: 9px; color: #fff6dc; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.foot .tag { display: block; font-size: 5.5px; letter-spacing: .26em; color: #f5cf6b; margin-top: 3px; font-weight: 700; }
 
 @media print {
   .controls { display: none !important; }
@@ -184,167 +64,88 @@ body { font-family: Arial, Helvetica, sans-serif; background: #e9e4d8; color: #2
 <body>
 
 <div class="controls">
-  <label>Template
-    <select id="tplSelect">
-      <option value="xmas">1. Christmas</option>
-      <option value="site">2. Site Duty</option>
-      <option value="fun">3. Fun (Mario style)</option>
-      <option value="neon">4. Neon Night</option>
-      <option value="classic">5. Classic Polaroid</option>
-      <option value="blue">6. Blueprint</option>
-      <option value="gold">7. Black &amp; Gold Gala</option>
-      <option value="ny">8. New Year Countdown</option>
-      <option value="diner">9. Retro Diner</option>
-      <option value="frost">10. Frosted Winter</option>
-      <option value="rescue">11. Almas Rescue Team</option>
-      <option value="motor">12. Almas Motor Pool</option>
-      <option value="race">13. Race Day</option>
-    </select>
-  </label>
   <div class="photo-field">Photo 1 <input type="file" accept="image/*" data-slot="0"></div>
   <div class="photo-field">Photo 2 <input type="file" accept="image/*" data-slot="1"></div>
   <div class="photo-field">Photo 3 <input type="file" accept="image/*" data-slot="2"></div>
   <div class="photo-field">Photo 4 <input type="file" accept="image/*" data-slot="3"></div>
   <button id="printBtn">Print (4 copies)</button>
-  <small>Pick a template, upload the 4 photos (they stay when you switch templates), then print at 100% scale, landscape, no margins, background graphics on.</small>
+  <small>Upload the 4 photos, then print at 100% scale, landscape, no margins, background graphics on.</small>
 </div>
 
 <div class="sheet" id="sheet"></div>
 
 <script>
-const sheet = document.getElementById('sheet');
 const COPIES = 4;
 const SLOTS = 4;
-const photos = {}; // slot -> object URL, kept across template switches
+const photos = {};
 
-// ---------- shared pieces ----------
-function frames() {
-  return Array.from({ length: SLOTS }, (_, i) => {
-    const url = photos[i];
-    return `<div class="frame"><div class="pic ${url ? 'filled' : ''}" data-slot="${i}" style="${url ? `background-image:url(${url})` : ''}">PHOTO ${i + 1}</div></div>`;
-  }).join('');
+// Decorations (SVG, positioned absolutely)
+const deco = (style, inner, vb, par = 'none') =>
+  `<svg class="deco" style="${style}" viewBox="${vb}" preserveAspectRatio="${par}">${inner}</svg>`;
+
+function lights() {
+  const cols = ['#ffd76b', '#ff5a4a', '#8fe39a', '#ffd76b', '#7cc4ff'];
+  let bulbs = '';
+  for (let i = 0; i < 8; i++) bulbs += `<circle cx="${10 + i * 24}" cy="${10 + (i % 2) * 3}" r="2.8" fill="${cols[i % cols.length]}"/><circle cx="${10 + i * 24}" cy="${10 + (i % 2) * 3}" r="5" fill="${cols[i % cols.length]}" opacity=".25"/>`;
+  return deco('left:0;top:.02in;width:100%;height:.3in', `<path d="M0 4 Q48 20 96 8 T192 4" fill="none" stroke="#0b2a18" stroke-width="1.2"/>${bulbs}`, '0 0 192 28');
 }
-function head(kick, title, sub, extra = '') {
-  return `<div class="head"><div class="kick">${kick}</div><div class="title">${title}</div>${sub ? `<div class="sub">${sub}</div>` : ''}${extra}</div>`;
+
+function snowflake(x, y, s, op = 1) {
+  return deco(`left:${x}px;top:${y}px;width:${s}px;height:${s}px;opacity:${op}`,
+    `<g stroke="#fff6dc" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/><path d="M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/></g>`, '0 0 24 24', 'xMidYMid meet');
 }
-function foot(msg, tag) {
-  return `<div class="foot"><span class="msg">${msg}</span><span class="tag">${tag}</span></div>`;
+
+function ornament(x, y, color) {
+  return deco(`left:${x}px;top:${y}px;width:16px;height:22px`,
+    `<line x1="8" y1="0" x2="8" y2="4" stroke="#e0b04a" stroke-width="1"/><rect x="6.5" y="3" width="3" height="2.2" fill="#e0b04a"/><circle cx="8" cy="13" r="7" fill="${color}" stroke="#f5cf6b" stroke-width=".8"/><path d="M4.5 10 Q8 7 11.5 10" stroke="#fff" stroke-width=".9" fill="none" opacity=".6"/>`, '0 0 16 22');
 }
-function bulbs() {
-  const c = ['#ffc921', '#ff7a1a', '#fff3d6', '#ffc921'];
-  let b = '';
-  for (let i = 0; i < 7; i++) b += `<circle cx="${12 + i * 27}" cy="${9 + (i % 2) * 3}" r="2.6" fill="${c[i % 4]}"/>`;
-  return `<svg class="deco" style="top:.05in;left:0;width:100%;height:.26in" viewBox="0 0 192 26" preserveAspectRatio="none"><path d="M0 5 Q48 18 96 7 T192 5" fill="none" stroke="#ffc921" stroke-width=".8" opacity=".6"/>${b}</svg>`;
+
+function bowTop() {
+  return deco('left:50%;top:-3px;width:34px;height:20px;transform:translateX(-50%)',
+    `<path d="M17 10 C10 0 2 4 4 10 C2 16 10 20 17 10 Z" fill="#d9362b" stroke="#6e120d" stroke-width=".6"/><path d="M17 10 C24 0 32 4 30 10 C32 16 24 20 17 10 Z" fill="#d9362b" stroke="#6e120d" stroke-width=".6"/><circle cx="17" cy="10" r="2.4" fill="#f5cf6b"/>`, '0 0 34 20');
 }
-function snowflake(x, y, s, col = '#fff3d6') {
-  return `<svg class="deco" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px" viewBox="0 0 24 24"><g stroke="${col}" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/><path d="M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/></g></svg>`;
-}
-function ears() {
-  return `<svg class="deco" style="left:-6px;top:-13px;width:calc(100% + 12px);height:20px" viewBox="0 0 100 20" preserveAspectRatio="none">
-    <g transform="rotate(-26 16 11)"><ellipse cx="16" cy="10" rx="9.5" ry="5" fill="#ff7a1a" stroke="#0d0d0d" stroke-width=".6"/><ellipse cx="16" cy="10" rx="5" ry="2.5" fill="#ffc921"/></g>
-    <g transform="rotate(26 84 11)"><ellipse cx="84" cy="10" rx="9.5" ry="5" fill="#ff7a1a" stroke="#0d0d0d" stroke-width=".6"/><ellipse cx="84" cy="10" rx="5" ry="2.5" fill="#ffc921"/></g>
-    <path d="M26 14 Q50 8 74 14" fill="none" stroke="#0d0d0d" stroke-width="1.6" stroke-linecap="round"/>
-    <circle cx="50" cy="15" r="2.2" fill="#ff7a1a" stroke="#0d0d0d" stroke-width=".5"/></svg>`;
-}
+
 function tree() {
-  return `<svg class="deco" style="left:0;bottom:.12in;width:100%;height:.4in" viewBox="0 0 192 40" preserveAspectRatio="xMidYMid meet">
-    <rect x="93" y="30" width="5" height="8" fill="#7a4a1f"/>
-    <polygon points="96,6 84,22 90,22 80,34 112,34 102,22 108,22" fill="#ffc921"/>
-    <polygon points="96,0 94.8,3.4 91.2,3.6 94,5.8 93,9.4 96,7.2 99,9.4 98,5.8 100.8,3.6 97.2,3.4" fill="#ff7a1a"/>
-    <circle cx="88" cy="25" r="1.6" fill="#ff7a1a"/><circle cx="104" cy="28" r="1.6" fill="#fff3d6"/></svg>`;
-}
-function hardhat() {
-  return `<svg class="deco" style="top:.3in;right:8px;width:26px;height:18px" viewBox="0 0 26 18"><path d="M2 14 Q2 2 13 2 Q24 2 24 14 Z" fill="#ffc921" stroke="#111" stroke-width="1"/><rect x="0" y="13" width="26" height="3" rx="1.5" fill="#ffc921" stroke="#111" stroke-width="1"/></svg>`;
-}
-function hazard() {
-  return `<div class="deco" style="left:0;right:0;top:0;height:.22in;background:repeating-linear-gradient(45deg,#ffc921 0 .12in,#111 .12in .24in)"></div>
-          <div class="deco" style="left:0;right:0;bottom:0;height:.22in;background:repeating-linear-gradient(45deg,#ffc921 0 .12in,#111 .12in .24in)"></div>`;
-}
-function coins(pos) {
-  return pos.map(([x, y]) => `<span class="deco" style="left:${x}px;top:${y}px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6a0,#fbd000 60%,#b88a00);border:.6px solid #7a5a00"></span>`).join('');
-}
-function brickBorder() {
-  return `<div class="deco" style="inset:0;border:.14in solid transparent;background:
-    repeating-linear-gradient(90deg,#c0652a 0 .2in,#5c2e0c .2in .215in) top/100% .14in no-repeat,
-    repeating-linear-gradient(90deg,#c0652a 0 .2in,#5c2e0c .2in .215in) bottom/100% .14in no-repeat,
-    repeating-linear-gradient(180deg,#c0652a 0 .2in,#5c2e0c .2in .215in) left/.14in 100% no-repeat,
-    repeating-linear-gradient(180deg,#c0652a 0 .2in,#5c2e0c .2in .215in) right/.14in 100% no-repeat"></div>`;
-}
-function gridBg(color) {
-  return `<div class="deco" style="inset:0;background-image:linear-gradient(${color} 1px,transparent 1px),linear-gradient(90deg,${color} 1px,transparent 1px);background-size:14px 14px"></div>`;
-}
-function checker() {
-  return `<div class="deco" style="left:0;right:0;top:0;height:.1in;background:repeating-linear-gradient(90deg,#111 0 .1in,#fff .1in .2in)"></div>
-          <div class="deco" style="left:0;right:0;bottom:0;height:.1in;background:repeating-linear-gradient(90deg,#111 0 .1in,#fff .1in .2in)"></div>`;
-}
-function stars(color) {
-  return `<svg class="deco" style="inset:0;width:100%;height:100%" viewBox="0 0 192 528" preserveAspectRatio="none">
-    <circle cx="20" cy="40" r="1" fill="${color}"/><circle cx="170" cy="120" r="1.2" fill="${color}"/><circle cx="30" cy="300" r="1" fill="${color}"/><circle cx="165" cy="380" r="1" fill="${color}"/><circle cx="60" cy="470" r="1.2" fill="${color}"/></svg>`;
+  return deco('left:50%;bottom:.1in;width:40px;height:46px;transform:translateX(-50%)',
+    `<rect x="45" y="80" width="10" height="16" fill="#6b3f1a"/><polygon points="50,12 30,52 40,52 24,80 76,80 60,52 70,52" fill="#2c7a46" stroke="#0b2a18" stroke-width=".6"/><polygon points="50,2 47.8,8 41.5,8.4 46.4,12.6 44.6,19 50,15 55.4,19 53.6,12.6 58.5,8.4 52.2,8" fill="#f5cf6b"/><circle cx="40" cy="60" r="3" fill="#d9362b"/><circle cx="60" cy="68" r="3" fill="#f5cf6b"/><circle cx="50" cy="40" r="2.5" fill="#d9362b"/>`, '0 0 100 100', 'xMidYMid meet');
 }
 
-function stripeChevron() {
-  return `<div class="deco" style="left:0;right:0;bottom:0;height:.2in;background:repeating-linear-gradient(135deg,#ff6a00 0 .12in,#fff .12in .24in)"></div>
-          <div class="deco" style="left:0;right:0;top:0;height:.1in;background:#ff6a00"></div>`;
+function snowBank() {
+  return deco('left:-8%;right:-8%;bottom:-.14in;height:.36in',
+    `<path d="M0 60 Q20 20 50 40 Q80 10 100 60 Z" fill="#fff6dc" opacity=".95"/>`, '0 0 100 60', 'none');
 }
 
-// ---------- the 13 templates ----------
-const TEMPLATES = {
-  xmas: { shell: 't-xmas', build: () => `${bulbs()}${snowflake(4, 46, 12)}${snowflake(170, 58, 10, '#ffc921')}${snowflake(164, 210, 9)}${tree()}${ears()}
-      <div class="inner">${head('CHRISTMAS PARTY', 'YUVAL TRUCKING', '', '<div class="script">Merry Christmas</div>')}${frames()}${foot('Happy Holidays &middot; 2026', 'SPACEBEANS PHOTO')}</div>` },
-
-  site: { shell: 't-site', build: () => `${hazard()}${hardhat()}
-      <div class="inner">${head('YUVAL TRUCKING', 'SITE DUTY', 'CHRISTMAS PARTY 2026')}${frames()}${foot('ON SITE &middot; 2026', 'SPACEBEANS PHOTO')}</div>` },
-
-  fun: { shell: 't-fun', build: () => `${coins([[4, 110], [4, 230], [4, 350], [180, 170], [180, 290], [180, 400]])}${brickBorder()}
-      <div class="inner">${head('', '<span class="c1">Y</span><span class="c2">U</span><span class="c3">V</span><span class="c4">A</span><span class="c1">L</span> <span class="c2">T</span><span class="c3">R</span><span class="c4">U</span><span class="c1">C</span><span class="c2">K</span><span class="c3">I</span><span class="c4">N</span><span class="c1">G</span>', 'CHRISTMAS PARTY 2026')}${frames()}${foot('Merry Christmas!', 'SPACEBEANS PHOTO')}</div>` },
-
-  neon: { shell: 't-neon', build: () => `${gridBg('rgba(0,255,255,.18)')}${stars('#00f0ff')}
-      <div class="inner">${head('CHRISTMAS PARTY', 'YUVAL TRUCKING', 'NEON HOLIDAY 2026')}${frames()}${foot('GLOW ON', 'SPACEBEANS PHOTO')}</div>` },
-
-  classic: { shell: 't-classic', build: () => `
-      <div class="inner">${head('CHRISTMAS PARTY', 'YUVAL TRUCKING', 'December 2026')}${frames()}${foot('Merry Christmas', 'SPACEBEANS PHOTO')}</div>` },
-
-  blue: { shell: 't-blue', build: () => `${gridBg('rgba(255,255,255,.12)')}
-      <div class="inner">${head('ENGINEERING DRAWING / REV 2026', 'YUVAL TRUCKING', 'CHRISTMAS PARTY')}${frames()}${foot('DRAWN BY: SPACEBEANS', 'SHEET 1 OF 1')}</div>` },
-
-  gold: { shell: 't-gold', build: () => `
-      <div class="inner">${head('AN EVENING OF', 'YUVAL TRUCKING', 'Christmas Gala 2026', '<div class="rule"></div>')}${frames()}${foot('WITH WARMEST WISHES', 'SPACEBEANS PHOTO')}</div>` },
-
-  ny: { shell: 't-ny', build: () => `${stars('#ffd76b')}
-      <div class="inner">${head('CHRISTMAS PARTY', 'YUVAL TRUCKING', '', '<div class="countdown">2026 &rarr; 2027</div>')}${frames()}${foot('CHEERS TO THE NEW YEAR', 'SPACEBEANS PHOTO')}</div>` },
-
-  diner: { shell: 't-diner', build: () => `${checker()}
-      <div class="inner">${head('EST. 2026', 'YUVAL TRUCKING', 'CHRISTMAS PARTY')}${frames()}${foot('THANKS FOR VISITING!', 'SPACEBEANS PHOTO')}</div>` },
-
-  frost: { shell: 't-frost', build: () => `${snowflake(8, 60, 10, '#3c7a96')}${snowflake(168, 140, 9, '#3c7a96')}${snowflake(20, 360, 8, '#3c7a96')}
-      <div class="inner">${head('WINTER PARTY', 'YUVAL TRUCKING', 'Christmas 2026')}${frames()}${foot('Stay cozy', 'SPACEBEANS PHOTO')}</div>` },
-
-  rescue: { shell: 't-rescue', build: () => `${stripeChevron()}
-      <div class="inner">${head('ALMAS', 'RESCUE TEAM', 'YUVAL TRUCKING 2026')}${frames()}${foot('ON CALL 24/7', 'SPACEBEANS PHOTO')}</div>` },
-
-  motor: { shell: 't-motor', build: () => `${hazard()}
-      <div class="inner">${head('ALMAS', 'MOTOR POOL', 'YUVAL TRUCKING 2026')}${frames()}${foot('SERVICED &amp; READY', 'SPACEBEANS PHOTO')}</div>` },
-
-  race: { shell: 't-race', build: () => `${checker()}
-      <div class="inner">${head('ON YOUR MARKS', 'RACE DAY', 'YUVAL TRUCKING 2026')}${frames()}${foot('FINISH LINE!', 'SPACEBEANS PHOTO')}</div>` }
-};
-
-// ---------- render ----------
-function render(key) {
-  const t = TEMPLATES[key];
-  sheet.innerHTML = '';
-  for (let c = 0; c < COPIES; c++) {
-    const strip = document.createElement('div');
-    strip.className = `strip ${t.shell}`;
-    strip.innerHTML = t.build();
-    sheet.appendChild(strip);
-  }
+function buildStrip() {
+  const strip = document.createElement('div');
+  strip.className = 'strip';
+  strip.innerHTML = `
+    ${lights()}
+    ${snowflake(6, 62, 11, .85)}${snowflake(172, 74, 9, .75)}${snowflake(170, 300, 8, .6)}
+    ${ornament(4, 38, '#d9362b')}${ornament(172, 40, '#f5cf6b')}
+    <div class="head">
+      <span class="ribbon">CHRISTMAS PARTY</span>
+      <div class="title">Yuval Trucking</div>
+      <div class="script">Merry Christmas</div>
+      <div class="company">2026</div>
+    </div>
+    <div class="frames">
+      ${Array.from({ length: SLOTS }, (_, i) => {
+        const url = photos[i];
+        return `<div class="frame"><div class="pic ${url ? 'filled' : ''}" data-slot="${i}" style="${url ? `background-image:url("${url}")` : ''}">PHOTO ${i + 1}</div></div>`;
+      }).join('')}
+    </div>
+    <div class="foot">
+      <div class="msg">Happy Holidays!</div>
+      <span class="tag">SPACEBEANS PHOTO</span>
+    </div>
+    ${snowBank()}
+  `;
+  return strip;
 }
 
-document.getElementById('tplSelect').addEventListener('change', e => render(e.target.value));
+const sheet = document.getElementById('sheet');
+for (let c = 0; c < COPIES; c++) sheet.appendChild(buildStrip());
 
-// Load each chosen photo as embedded data (works in previews and print).
-// Pictures are updated in every copy of the strip, and kept when the template changes.
 document.querySelectorAll('input[type=file]').forEach(input => {
   input.addEventListener('change', () => {
     const file = input.files && input.files[0];
@@ -363,7 +164,6 @@ document.querySelectorAll('input[type=file]').forEach(input => {
 });
 
 document.getElementById('printBtn').addEventListener('click', () => window.print());
-render('xmas');
 </script>
 </body>
 </html>
