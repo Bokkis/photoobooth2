@@ -43,7 +43,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #e7e4dd; color: #1
 .photos { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; gap: .08in; margin: .14in 0 .12in; }
 .frame { position: relative; flex: 1; min-height: 0; width: 100%; background: transparent; padding: 0; box-shadow: none; }
 .clip { position: absolute; inset: 0; overflow: hidden; background: #d9d6cf; }
-.pic { position: absolute; inset: 0; background-color: #d9d6cf; background-position: center; background-size: cover; background-repeat: no-repeat; display: flex; align-items: center; justify-content: center; font-size: 7px; letter-spacing: .16em; color: #7d786d; transform-origin: center center; transition: transform .15s ease, filter .15s ease; }
+.pic { position: absolute; inset: 0; cursor: grab; touch-action: none; user-select: none; background-color: #d9d6cf; background-position: center; background-size: cover; background-repeat: no-repeat; display: flex; align-items: center; justify-content: center; font-size: 7px; letter-spacing: .16em; color: #7d786d; transform-origin: center center; transition: transform .15s ease, filter .15s ease; }
 .pic.filled { font-size: 0; }
 
 /* Footer */
@@ -78,7 +78,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #e7e4dd; color: #1
   </label>
   <label class="opt">Background <input type="color" id="bgColor" value="#ffffff"></label>
   <button id="printBtn">Print (3 copies)</button>
-  <small>Upload the 4 photos and zoom each one with − / + / Reset. Print on legal paper in landscape at 100% scale, no margins, background graphics on. Cut along the dashed lines.</small>
+  <small>Upload the 4 photos. Drag a photo to move the crop, double-click to re-center, and zoom with − / + / Reset. Print on legal paper in landscape at 100% scale, no margins, background graphics on. Cut along the dashed lines.</small>
 </div>
 
 <div class="sheet" id="sheet"></div>
@@ -88,6 +88,7 @@ const COPIES = 3;
 const SLOTS = 4;
 const photos = {};
 const zoom = { 0: 1, 1: 1, 2: 1, 3: 1 };
+const pos = { 0: { x: 50, y: 50 }, 1: { x: 50, y: 50 }, 2: { x: 50, y: 50 }, 3: { x: 50, y: 50 } }; // crop position (%)
 const sheet = document.getElementById('sheet');
 
 const FILTERS = {
@@ -112,7 +113,7 @@ function buildStrip() {
     <div class="photos">
       ${Array.from({ length: SLOTS }, (_, i) => {
         const url = photos[i];
-        return `<div class="frame"><div class="clip"><div class="pic ${url ? 'filled' : ''}" data-slot="${i}" style="transform:scale(${zoom[i]});${url ? `background-image:url("${url}")` : ''}">PHOTO ${i + 1}</div></div></div>`;
+        return `<div class="frame"><div class="clip"><div class="pic ${url ? 'filled' : ''}" data-slot="${i}" style="transform:scale(${zoom[i]});background-position:${pos[i].x}% ${pos[i].y}%;${url ? `background-image:url("${url}")` : ''}">PHOTO ${i + 1}</div></div></div>`;
       }).join('')}
     </div>
     <div class="foot">
@@ -127,6 +128,42 @@ function applyZoom(slot) {
     pic.style.transform = `scale(${zoom[slot]})`;
   });
 }
+
+// Crop position: drag a photo to move the visible part; double-click to re-center
+function applyPos(slot) {
+  document.querySelectorAll(`.pic[data-slot="${slot}"]`).forEach(pic => {
+    pic.style.backgroundPosition = `${pos[slot].x}% ${pos[slot].y}%`;
+  });
+}
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+let drag = null;
+sheet.addEventListener('pointerdown', e => {
+  const pic = e.target.closest('.pic.filled');
+  if (!pic) return;
+  const slot = +pic.dataset.slot;
+  drag = { slot, x: e.clientX, y: e.clientY, w: pic.getBoundingClientRect().width, h: pic.getBoundingClientRect().height };
+  pic.setPointerCapture(e.pointerId);
+  pic.style.cursor = 'grabbing';
+});
+sheet.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  pos[drag.slot].x = clamp(pos[drag.slot].x - (dx / drag.w) * 100, 0, 100);
+  pos[drag.slot].y = clamp(pos[drag.slot].y - (dy / drag.h) * 100, 0, 100);
+  drag.x = e.clientX; drag.y = e.clientY;
+  applyPos(drag.slot);
+});
+['pointerup', 'pointercancel'].forEach(type => sheet.addEventListener(type, () => {
+  if (drag) document.querySelectorAll('.pic').forEach(p => p.style.cursor = 'grab');
+  drag = null;
+}));
+sheet.addEventListener('dblclick', e => {
+  const pic = e.target.closest('.pic');
+  if (!pic) return;
+  const slot = +pic.dataset.slot;
+  pos[slot] = { x: 50, y: 50 };
+  applyPos(slot);
+});
 
 function applyFilter() {
   const key = document.getElementById('filterSelect').value;
@@ -169,6 +206,7 @@ document.querySelectorAll('input[type=file]').forEach(input => {
         pic.classList.add('filled');
       });
       applyZoom(slot);
+      applyPos(slot);
       applyFilter();
     };
     reader.readAsDataURL(file);
@@ -191,7 +229,7 @@ document.querySelectorAll('input[type=file]').forEach(input => {
   row.append(
     btn('−', () => { zoom[slot] = Math.max(1, +(zoom[slot] - 0.25).toFixed(2)); applyZoom(slot); }),
     btn('+', () => { zoom[slot] = Math.min(3, +(zoom[slot] + 0.25).toFixed(2)); applyZoom(slot); }),
-    btn('Reset', () => { zoom[slot] = 1; applyZoom(slot); })
+    btn('Reset', () => { zoom[slot] = 1; pos[slot] = { x: 50, y: 50 }; applyZoom(slot); applyPos(slot); })
   );
   input.parentElement.appendChild(row);
 });
