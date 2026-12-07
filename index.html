@@ -2,307 +2,239 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yuval Trucking - Photobooth</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly DTR</title>
 <style>
-@page { size: 14in 8.5in landscape; margin: 0; }
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body { font-family: Arial, Helvetica, sans-serif; background: #e7e4dd; color: #1a1a1a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-
-/* ---------- Controls (screen only) ---------- */
-.controls { padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; background: #1a1a1a; color: #fff; }
-.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
-.field input[type=file] { color: #fff; font-size: 11px; max-width: 170px; }
-.field input[type=file]::file-selector-button { background: #fff; color: #1a1a1a; border: 0; border-radius: 3px; padding: 5px 9px; margin-right: 6px; font-weight: 700; cursor: pointer; }
-.controls label.opt { font-size: 13px; display: flex; align-items: center; gap: 6px; }
-.controls select, .controls input[type=text] { font: inherit; padding: 8px 10px; border: 0; border-radius: 3px; }
-.controls input[type=text] { width: 170px; }
-.controls input[type=color] { width: 44px; height: 32px; border: 0; padding: 0; background: none; cursor: pointer; }
-.controls button { font: inherit; background: #fff; color: #1a1a1a; border: 0; border-radius: 3px; padding: 10px 18px; font-weight: 700; cursor: pointer; }
-.controls button.small { padding: 4px 9px; font-size: 12px; }
-.row { display: flex; gap: 4px; align-items: center; }
-.bgopts { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 11px; }
-.controls small { width: 100%; font-size: 12px; opacity: .75; }
-
-/* ---------- Sheet ---------- */
-.sheet { margin: 16px auto 40px; overflow: hidden; background: #fff; box-shadow: 0 12px 36px rgba(0,0,0,.2); }
-.sheet.mode-strips { width: 8.7in; height: 8.5in; display: grid; grid-template-columns: repeat(3, 2.9in); }
-.sheet.mode-instax { width: 14in; height: 8.5in; display: grid; grid-template-columns: repeat(4, 2.83in); grid-template-rows: repeat(2, 3.39in); gap: .3in .32in; justify-content: center; align-content: center; padding: .2in 0; }
-
-/* ---------- Layout A: 3 strips ---------- */
-.strip { position: relative; width: 2.9in; height: 8.5in; overflow: hidden; background: #fff; color: #1a1a1a; outline: 1px dashed #9a958b; outline-offset: -.08in; display: flex; flex-direction: column; padding: .18in .2in .16in; }
-.head { width: 100%; display: flex; justify-content: space-between; align-items: flex-start; }
-.brand { font-size: 16px; font-weight: 900; letter-spacing: .02em; line-height: 1; text-transform: uppercase; }
-.brand small { display: block; font-size: 7px; font-weight: 700; letter-spacing: .24em; margin-top: 4px; opacity: .8; }
-.mark { width: .42in; height: .42in; border: 1px solid currentColor; background: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 5px); opacity: .9; }
-.photos { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; gap: .1in; margin: .14in 0 .12in; }
-.frame { position: relative; flex: 1; min-height: 0; width: 100%; }
-.foot { width: 100%; display: flex; justify-content: space-between; align-items: flex-end; font-size: 7px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-
-/* ---------- Layout B: Instax Square cards (72 x 86 mm) ---------- */
-.card { position: relative; width: 2.83in; height: 3.39in; background: #fbfbf8; padding: .195in .195in 0; box-shadow: 0 2px 6px rgba(0,0,0,.18); outline: 1px dashed rgba(0,0,0,.35); outline-offset: .05in; display: flex; flex-direction: column; }
-.img { position: relative; width: 2.44in; height: 2.44in; overflow: hidden; background: #d9d6cf; }
-.cap { flex: 1; display: flex; align-items: center; justify-content: center; font-family: 'Segoe Print', 'Comic Sans MS', 'Brush Script MT', cursive; font-size: 15px; text-align: center; padding: 0 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-
-/* ---------- Photo cell (shared) ---------- */
-.clip { position: absolute; inset: 0; overflow: hidden; background: #d9d6cf; }
-.pic { position: absolute; inset: 0; background-color: #d9d6cf; background-position: center; background-size: cover; background-repeat: no-repeat; display: flex; align-items: center; justify-content: center; font-size: 7px; letter-spacing: .16em; color: #7d786d; transform-origin: center center; transition: transform .15s ease; cursor: grab; touch-action: none; user-select: none; }
-.pic.filled { font-size: 0; }
-
-@media print {
-  .controls { display: none !important; }
-  body { background: #fff; }
-  .sheet { margin: 0 auto; box-shadow: none; }
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#111;background:#eceae6}
+.top{position:sticky;top:0;z-index:5;background:#1d4ed8;color:#fff;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.top strong{margin-right:8px}
+.btn{background:#fff;color:#1d4ed8;border:0;border-radius:6px;padding:8px 12px;font-size:14px;font-weight:bold;cursor:pointer}
+.btn.small{padding:4px 8px;font-size:12px}
+.hint{font-size:13px;opacity:.9;flex-basis:100%}
+.sheet{background:#fff;max-width:900px;margin:16px auto;padding:24px;border-radius:8px}
+[contenteditable]{outline:none;border-bottom:1px dashed transparent;min-height:1em}
+[contenteditable]:focus{border-bottom-color:#1d4ed8;background:#fffbe6}
+.title{text-align:center;margin-bottom:12px}
+.title h1{margin:0;font-size:26px;letter-spacing:2px}
+table{border-collapse:collapse;width:100%;margin-bottom:14px}
+td,th{border:1px solid #444;padding:5px;font-size:13px;vertical-align:top;height:24px;text-align:left}
+th{background:#eee}
+.band{text-align:center;font-weight:bold;letter-spacing:2px;background:#ddd;font-size:15px}
+.op{border:1px solid #444;padding:12px;margin:0 auto 14px;max-width:520px;font-size:15px;break-inside:avoid}
+.op .nm{font-weight:bold;text-transform:uppercase;border-bottom:1px solid #444;padding-bottom:4px;margin-bottom:8px;font-size:17px}
+.op .row{margin:6px 0}
+.pic{height:200px;border:1px dashed #999;display:flex;align-items:center;justify-content:center;color:#888;font-size:12px;margin-top:10px}
+.arch{opacity:.45}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.pic{cursor:pointer;padding:0}
+.pic.filled{border:none;margin:0;align-items:center;justify-content:center}
+.op{position:relative}
+.rmph{position:absolute;top:0;right:0;z-index:2;background:#b91c1c}
+.ph{margin:10px;font-size:14px;color:#888}
+.fileinp{display:none}
+.arch td,.arch .op{opacity:.45}
+.band{color:#c00;background:#fff;font-size:14px}
+th{background:#fff}
+.op{border:none;padding:0;max-width:none;margin:0 0 14px}
+.op-head{display:flex;justify-content:space-between;align-items:flex-start;font-size:13px;margin-bottom:8px}
+.op-head .nm{font-weight:bold;text-transform:uppercase;font-size:14px}
+.op-head .note{margin-top:10px}
+.op-head .tot{min-width:260px}
+.op-head .tot div{margin:0 0 10px}
+.pic{height:330px;border:1px solid #000;justify-content:flex-start;align-items:flex-start;padding:4px;font-size:9px;color:#777;margin-top:0}
+@media print{
+  .top,.noprint{display:none!important}
+  body{background:#fff}
+  .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+  .tbls{break-after:page}
+  .op{break-after:page;max-width:none;margin:0;border:none}
+  .op:last-child{break-after:auto}
+  .op.arch,tr.arch{display:none}
+  .ph{display:none}
+  .pic{height:128mm;border:1px solid #000}
+  [contenteditable]:focus{background:none}
+  @page{size:A4 landscape;margin:10mm}
 }
 </style>
 </head>
 <body>
-
-<div class="controls">
-  <div class="field">Layout
-    <select id="layoutSelect">
-      <option value="strips">3 Strips (3/4 legal)</option>
-      <option value="instax">Instax Square Cards</option>
-    </select>
-  </div>
-  <div class="field">All 4 at once <input type="file" accept="image/*" multiple id="multiPick"></div>
-  <div class="field">Photo 1 <input type="file" accept="image/*" data-slot="0"></div>
-  <div class="field">Photo 2 <input type="file" accept="image/*" data-slot="1"></div>
-  <div class="field">Photo 3 <input type="file" accept="image/*" data-slot="2"></div>
-  <div class="field">Photo 4 <input type="file" accept="image/*" data-slot="3"></div>
-  <div class="field">Filter
-    <select id="filterSelect">
-      <option value="none">Original</option>
-      <option value="bw">Black &amp; White</option>
-      <option value="sepia">Vintage (Sepia)</option>
-      <option value="warm">Warm</option>
-      <option value="cool">Cool</option>
-      <option value="vivid">Vivid</option>
-      <option value="fade">Soft Fade</option>
-      <option value="drama">High Contrast</option>
-    </select>
-  </div>
-  <label class="opt">Background <input type="color" id="bgColor" value="#ffffff"></label>
-  <label class="opt" id="captionWrap" style="display:none">Caption <input type="text" id="captionText" value="" placeholder="Type a caption" maxlength="28"></label>
-  <button id="printBtn">Print</button>
-  <small>Upload the photos (or pick all 4 at once). For each photo: Remove BG (best on plain backgrounds), Card color, Strength, − / + / Reset zoom. Drag a photo to move the crop; double-click to re-center. Print on legal paper in landscape at 100% scale, no margins, background graphics on. Cut along the dashed lines.</small>
+<div class="top">
+  <strong>Weekly DTR</strong>
+  <button class="btn" data-act="add" data-k="abono">+ ABONO row</button>
+  <button class="btn" data-act="add" data-k="kulang">+ KULANG row</button>
+  <button class="btn" data-act="add" data-k="ops">+ Operator</button>
+  <button class="btn" data-act="addblank">+ Blank page</button>
+  <button class="btn" id="printBtn">Print / Save as PDF</button>
+  <span class="hint">I-click ang text para i-edit. Sa print, ang tables ay sa sariling page at isang operator bawat page.</span>
 </div>
-
-<div class="sheet mode-strips" id="sheet"></div>
+<div class="sheet" id="sheet"></div>
 
 <script>
-const SLOTS = 4;
-const photos = {};                                   // original photo data URLs
-const proc = {};                                     // background-removed PNG data URLs
-const zoom = { 0: 1, 1: 1, 2: 1, 3: 1 };
-const pos = { 0: { x: 50, y: 50 }, 1: { x: 50, y: 50 }, 2: { x: 50, y: 50 }, 3: { x: 50, y: 50 } };
-const removeOn = { 0: false, 1: false, 2: false, 3: false };
-const cardBg = { 0: '#ffffff', 1: '#ffffff', 2: '#ffffff', 3: '#ffffff' };
-const tolv = { 0: 40, 1: 40, 2: 40, 3: 40 };
-const FILTERS = {
-  none: '', bw: 'grayscale(1) contrast(1.05)', sepia: 'sepia(.7) contrast(1.05)',
-  warm: 'sepia(.25) saturate(1.3) brightness(1.05)', cool: 'saturate(.85) contrast(1.05) brightness(1.04) hue-rotate(10deg)',
-  vivid: 'saturate(1.6) contrast(1.1)', fade: 'contrast(.85) brightness(1.1) saturate(.8)', drama: 'contrast(1.35) saturate(1.1) brightness(.95)'
-};
-const sheet = document.getElementById('sheet');
-const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const KEY = 'weekly-dtr-template-v2';
+const HEADER = ['NAME','DATE','AMOUNT','OPERATOR','REMARKS'];
+const OPERATORS = [
+  'JAYSON ALCANTARA','SUNY MILLA','RAMIL IGNACIO','FLOREN RAMOS','CATALINO RONQUILO',
+  'KENT WILSON MABALAY','JAMES BASA','LOURENCE SANTIAGO','JOHN PATRICK','MENARD ANGELES',
+  'JOMARI MIRANDA','GLENN MARK ELLIS','EFREN RODRIGUEZ','JILMON JANORAS','ERWIN DINO',
+  'RODEL TIU/MUHAMMAD','GILBERT ARANAS','ANGEL CASTILLO/THYSSEN','MARWIN MALASA',
+  'LEOPOLDO ESGUERA','JEROME MABALAY','TEOFREDO CANOY','ANTHONY ABENOJAR'
+];
 
-/* ---------- Build the current layout ---------- */
-function photoCell(slot, wrapClass) {
-  return `<div class="${wrapClass}"><div class="pic" data-slot="${slot}">PHOTO ${slot + 1}</div></div>`;
+const uid = () => Math.random().toString(36).slice(2, 9);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blankRow = () => ({ id: uid(), cells: ['','','','',''], archived: false });
+
+function defaults() {
+  return {
+    title: 'WEEKLY DTR',
+    week: '',
+    abono: [blankRow(), blankRow(), blankRow(), blankRow()],
+    kulang: [blankRow(), blankRow(), blankRow(), blankRow()],
+    ops: OPERATORS.map(n => ({
+      id: uid(), name: n, total: '', shoprate: '',
+      note: n === 'KENT WILSON MABALAY' ? 'AMARAH 2'
+          : n === 'LEOPOLDO ESGUERA' ? 'may kulang sa sahod week nov 16-22' : '',
+      archived: false
+    }))
+  };
+}
+
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || defaults(); } catch (e) { S = defaults(); }
+S.blank = S.blank || [];
+if (!S.trimmedKulang) {
+  const last = S.kulang[S.kulang.length - 1];
+  if (last && last.cells.every(c => !c)) S.kulang.pop();
+  S.trimmedKulang = true;
+}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ---------- RENDER ---------- */
+function tableHtml(title, key, rows) {
+  let h = `<table>
+    <tr><td colspan="5" class="band">${title}</td></tr>
+    <tr>${HEADER.map(c => `<th>${c}</th>`).join('')}</tr>`;
+  rows.forEach(r => {
+    h += `<tr class="${r.archived ? 'arch' : ''}">` +
+      r.cells.map((c, ci) => `<td contenteditable data-k="t:${key}:${r.id}:${ci}">${esc(c)}</td>`).join('') +
+      '</tr>';
+  });
+  return h + '</table>';
+}
+
+function opHtml(o) {
+  return `<div class="op">
+    <div class="op-head">
+      <div>
+        <div class="nm"><span contenteditable data-k="o:${o.id}:name">${esc(o.name)}</span> :</div>
+        <div class="note">NOTE: <span contenteditable data-k="o:${o.id}:note">${esc(o.note)}</span></div>
+      </div>
+      <div class="tot">
+        <div>TOTAL: <span contenteditable data-k="o:${o.id}:total">${esc(o.total)}</span></div>
+        <div>SHOPRATE: <span contenteditable data-k="o:${o.id}:shoprate">${esc(o.shoprate)}</span></div>
+      </div>
+    </div>
+    <label class="pic${o.photo ? ' filled' : ''}">${o.photo ? `<img src="${o.photo}">` : '<span class="ph">Click to upload a photo</span>'}<input class="fileinp" type="file" accept="image/*" data-photo="o:${o.id}"></label>${o.photo ? `<button class="btn small noprint rmph" data-act="rmphoto" data-k="o:${o.id}">Remove photo</button>` : ''}
+  </div>`;
+}
+
+function blankHtml(b) {
+  return `<div class="op">
+    <div class="op-head">
+      <div>
+        <div class="nm"><span contenteditable data-k="b:${b.id}:title">${esc(b.title)}</span></div>
+        <div class="note" contenteditable data-k="b:${b.id}:text">${esc(b.text)}</div>
+      </div>
+    </div>
+    <label class="pic${b.photo ? ' filled' : ''}">${b.photo ? `<img src="${b.photo}">` : '<span class="ph">Click to upload a photo</span>'}<input class="fileinp" type="file" accept="image/*" data-photo="b:${b.id}"></label>${b.photo ? `<button class="btn small noprint rmph" data-act="rmphoto" data-k="b:${b.id}">Remove photo</button>` : ''}
+  </div>`;
 }
 
 function render() {
-  const mode = document.getElementById('layoutSelect').value;
-  sheet.className = 'sheet ' + (mode === 'strips' ? 'mode-strips' : 'mode-instax');
-  document.getElementById('captionWrap').style.display = mode === 'instax' ? '' : 'none';
-  sheet.innerHTML = '';
-  if (mode === 'strips') {
-    for (let c = 0; c < 3; c++) {
-      const s = document.createElement('div');
-      s.className = 'strip';
-      s.innerHTML = `
-        <div class="head"><div class="brand">Yuval<br>Trucking<small>Not Lost, Just Hauling</small></div><div class="mark"></div></div>
-        <div class="photos">${[0,1,2,3].map(i => `<div class="frame"><div class="clip"><div class="pic" data-slot="${i}">PHOTO ${i + 1}</div></div></div>`).join('')}</div>
-        <div class="foot"><span>Yuval Trucking</span><span>No. 03</span></div>`;
-      sheet.appendChild(s);
-    }
-  } else {
-    for (let c = 0; c < 8; c++) {
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.innerHTML = `
-        <div class="img"><div class="pic" data-slot="${c % SLOTS}">PHOTO ${(c % SLOTS) + 1}</div></div>
-        <div class="cap">${escapeHtml(document.getElementById('captionText').value)}</div>`;
-      sheet.appendChild(card);
-    }
+  document.getElementById('sheet').innerHTML = `
+    <div class="tbls">
+      ${tableHtml('ABONO', 'abono', S.abono)}
+      ${tableHtml('KULANG', 'kulang', S.kulang)}
+    </div>
+    ${S.ops.map(opHtml).join('')}${S.blank.map(blankHtml).join('')}`;
+}
+
+/* ---------- EVENTS ---------- */
+document.getElementById('sheet').addEventListener('input', e => {
+  const el = e.target.closest('[data-k]');
+  if (!el) return;
+  const k = el.dataset.k.split(':');
+  const v = el.textContent;
+  if (k[0] === 'title') S.title = v;
+  else if (k[0] === 'week') S.week = v;
+  else if (k[0] === 't') {
+    const r = S[k[1]].find(x => x.id === k[2]);
+    if (r) r.cells[+k[3]] = v;
+  } else if (k[0] === 'o') {
+    const o = S.ops.find(x => x.id === k[1]);
+    if (o) o[k[2]] = v;
+  } else if (k[0] === 'b') {
+    const b = S.blank.find(x => x.id === k[1]);
+    if (b) b[k[2]] = v;
   }
-  for (let s = 0; s < SLOTS; s++) if (photos[s]) applySlot(s);
-  applyBg();
-}
+  save();
+});
 
-function escapeHtml(s) {
-  return s.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-}
+document.querySelector('.top').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  if (b.dataset.act === 'add') {
+    const key = b.dataset.k;
+    if (key === 'ops') S.ops.push({ id: uid(), name: '', total: '', shoprate: '', note: '', archived: false });
+    else S[key].push(blankRow());
+  }
+  if (b.dataset.act === 'addblank') S.blank.push({ id: uid(), title: '', text: '', photo: '' });
+});
 
-/* ---------- Show the right image, zoom, crop, filter and card background ---------- */
-function applySlot(slot) {
-  const url = (removeOn[slot] && proc[slot]) ? proc[slot] : photos[slot];
-  document.querySelectorAll(`.pic[data-slot="${slot}"]`).forEach(pic => {
-    if (url) {
-      pic.style.backgroundImage = `url("${url}")`;
-      pic.classList.add('filled');
-    }
-    pic.style.transform = `scale(${zoom[slot]})`;
-    pic.style.backgroundPosition = `${pos[slot].x}% ${pos[slot].y}%`;
-    pic.style.filter = FILTERS[document.getElementById('filterSelect').value];
-    if (pic.parentElement) pic.parentElement.style.background = cardBg[slot];
-  });
-}
 
-function applyBg() { sheet.style.background = document.getElementById('bgColor').value; }
+document.querySelector('.top').addEventListener('click', e => {
+  if (e.target.closest('[data-act="add"],[data-act="addblank"]')) { save(); render(); }
+});
 
-function setPhoto(slot, dataUrl) {
-  photos[slot] = dataUrl;
-  proc[slot] = null;
-  if (removeOn[slot]) processSlot(slot); else applySlot(slot);
-}
-
-/* ---------- Background removal (plain backgrounds) ---------- */
-function removeBackground(src, strength, done) {
-  const img = new Image();
-  img.onload = () => {
-    const scale = Math.min(1, 900 / Math.max(img.width, img.height));
-    const w = Math.max(1, Math.round(img.width * scale));
-    const h = Math.max(1, Math.round(img.height * scale));
-    const canvas = document.createElement('canvas');
-    canvas.width = w; canvas.height = h;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(img, 0, 0, w, h);
-    const data = ctx.getImageData(0, 0, w, h);
-    const d = data.data;
-    const R = [], G = [], B = [];
-    const take = (x, y) => { const i = (y * w + x) * 4; R.push(d[i]); G.push(d[i + 1]); B.push(d[i + 2]); };
-    for (let x = 0; x < w; x++) { take(x, 0); take(x, h - 1); }
-    for (let y = 0; y < h; y++) { take(0, y); take(w - 1, y); }
-    const median = a => { a.sort((p, q) => p - q); return a[Math.floor(a.length / 2)]; };
-    const br = median(R), bg = median(G), bb = median(B);
-    const limit = strength * 2.2;
-    const seen = new Uint8Array(w * h);
-    const stack = [];
-    const consider = (x, y) => {
-      const k = y * w + x;
-      if (seen[k]) return;
-      const i = k * 4;
-      if (Math.hypot(d[i] - br, d[i + 1] - bg, d[i + 2] - bb) <= limit) { seen[k] = 1; stack.push(k); }
+function shrinkImage(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 1400 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * s);
+      c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL('image/jpeg', 0.85));
     };
-    for (let x = 0; x < w; x++) { consider(x, 0); consider(x, h - 1); }
-    for (let y = 0; y < h; y++) { consider(0, y); consider(w - 1, y); }
-    while (stack.length) {
-      const k = stack.pop();
-      const x = k % w, y = (k - x) / w;
-      d[k * 4 + 3] = 0;
-      if (x > 0) consider(x - 1, y);
-      if (x < w - 1) consider(x + 1, y);
-      if (y > 0) consider(x, y - 1);
-      if (y < h - 1) consider(x, y + 1);
-    }
-    ctx.putImageData(data, 0, 0);
-    done(canvas.toDataURL('image/png'));
-  };
-  img.src = src;
-}
-function processSlot(slot) {
-  removeBackground(photos[slot], tolv[slot], out => { proc[slot] = out; applySlot(slot); });
+    img.onerror = reject;
+    const fr = new FileReader();
+    fr.onload = () => { img.src = fr.result; };
+    fr.onerror = reject;
+    fr.readAsDataURL(file);
+  });
 }
 
-/* ---------- Upload ---------- */
-document.querySelectorAll('input[type=file][data-slot]').forEach(input => {
-  input.addEventListener('change', () => {
-    const file = input.files && input.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => setPhoto(+input.dataset.slot, reader.result);
-    reader.readAsDataURL(file);
-  });
-});
-document.getElementById('multiPick').addEventListener('change', e => {
-  Array.from(e.target.files || []).slice(0, SLOTS).forEach((file, slot) => {
-    const reader = new FileReader();
-    reader.onload = () => setPhoto(slot, reader.result);
-    reader.readAsDataURL(file);
-  });
+document.getElementById('sheet').addEventListener('change', async e => {
+  const t = e.target;
+  if (!t.dataset.photo || !t.files[0]) return;
+  const [kind, id] = t.dataset.photo.split(':');
+  let photo;
+  try { photo = await shrinkImage(t.files[0]); }
+  catch (err) { alert('Hindi mabasa ang picture. Subukan ang JPG o PNG.'); t.value = ''; return; }
+  const item = kind === 'o' ? S.ops.find(x => x.id === id) : S.blank.find(x => x.id === id);
+  if (item) { item.photo = photo; save(); render(); }
 });
 
-/* ---------- Per-photo controls: zoom, remove background, card color, strength ---------- */
-document.querySelectorAll('input[type=file][data-slot]').forEach(input => {
-  const slot = +input.dataset.slot;
-  const zoomRow = document.createElement('div');
-  zoomRow.className = 'row';
-  const btn = (label, fn) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'small'; b.textContent = label;
-    b.addEventListener('click', fn);
-    return b;
-  };
-  zoomRow.append(
-    btn('−', () => { zoom[slot] = Math.max(1, +(zoom[slot] - 0.25).toFixed(2)); applySlot(slot); }),
-    btn('+', () => { zoom[slot] = Math.min(3, +(zoom[slot] + 0.25).toFixed(2)); applySlot(slot); }),
-    btn('Reset', () => { zoom[slot] = 1; pos[slot] = { x: 50, y: 50 }; applySlot(slot); })
-  );
-  const bgRow = document.createElement('div');
-  bgRow.className = 'bgopts';
-  bgRow.innerHTML = `
-    <label><input type="checkbox" data-rm="${slot}"> Remove BG</label>
-    <label>Card <input type="color" value="#ffffff" data-cbg="${slot}" style="width:30px;height:24px;border:0;padding:0;background:none;cursor:pointer;"></label>
-    <label>Strength <input type="range" min="0" max="100" value="40" data-tol="${slot}" style="width:70px;"></label>`;
-  input.parentElement.append(zoomRow, bgRow);
-  bgRow.querySelector(`[data-rm="${slot}"]`).addEventListener('change', e => {
-    removeOn[slot] = e.target.checked;
-    if (removeOn[slot] && photos[slot] && !proc[slot]) processSlot(slot); else applySlot(slot);
-  });
-  bgRow.querySelector(`[data-cbg="${slot}"]`).addEventListener('input', e => { cardBg[slot] = e.target.value; applySlot(slot); });
-  bgRow.querySelector(`[data-tol="${slot}"]`).addEventListener('change', e => {
-    tolv[slot] = +e.target.value; proc[slot] = null;
-    if (removeOn[slot] && photos[slot]) processSlot(slot);
-  });
+document.getElementById('sheet').addEventListener('click', e => {
+  const b = e.target.closest('[data-act="rmphoto"]');
+  if (!b) return;
+  e.preventDefault();
+  const [kind, id] = b.dataset.k.split(':');
+  const item = kind === 'o' ? S.ops.find(x => x.id === id) : S.blank.find(x => x.id === id);
+  if (item) { item.photo = ''; save(); render(); }
 });
 
-/* ---------- Drag to crop, double-click to re-center ---------- */
-let drag = null;
-sheet.addEventListener('pointerdown', e => {
-  const pic = e.target.closest('.pic.filled');
-  if (!pic) return;
-  const r = pic.getBoundingClientRect();
-  drag = { slot: +pic.dataset.slot, x: e.clientX, y: e.clientY, w: r.width, h: r.height };
-  pic.setPointerCapture(e.pointerId);
-});
-sheet.addEventListener('pointermove', e => {
-  if (!drag) return;
-  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-  const p = pos[drag.slot];
-  p.x = clamp(p.x - (dx / drag.w) * 100, 0, 100);
-  p.y = clamp(p.y - (dy / drag.h) * 100, 0, 100);
-  drag.x = e.clientX; drag.y = e.clientY;
-  applySlot(drag.slot);
-});
-['pointerup', 'pointercancel'].forEach(t => sheet.addEventListener(t, () => { drag = null; }));
-sheet.addEventListener('dblclick', e => {
-  const pic = e.target.closest('.pic');
-  if (!pic) return;
-  const slot = +pic.dataset.slot;
-  pos[slot] = { x: 50, y: 50 };
-  applySlot(slot);
-});
-
-/* ---------- Other controls ---------- */
-document.getElementById('layoutSelect').addEventListener('change', render);
-document.getElementById('filterSelect').addEventListener('change', () => { for (let s = 0; s < SLOTS; s++) applySlot(s); });
-document.getElementById('bgColor').addEventListener('input', applyBg);
-document.getElementById('captionText').addEventListener('input', e => {
-  document.querySelectorAll('.cap').forEach(c => { c.textContent = e.target.value; });
-});
 document.getElementById('printBtn').addEventListener('click', () => window.print());
 
 render();
