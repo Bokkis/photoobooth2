@@ -29,7 +29,9 @@ th{background:#eee}
 .pic{cursor:pointer;padding:0}
 .pic.filled{border:none;margin:0;align-items:center;justify-content:center}
 .op{position:relative}
-.rmph{position:absolute;top:0;right:0;z-index:2;background:#b91c1c}
+.rmph{position:absolute;top:0;right:0;z-index:2}
+.btn.small.rmph,.btn.small[data-act="rmrow"]{background:transparent;color:#999;border:1px solid #ddd;font-size:10px;font-weight:normal;padding:1px 6px;opacity:.6}
+.btn.small.rmph:hover,.btn.small[data-act="rmrow"]:hover{opacity:1;color:#b91c1c;border-color:#b91c1c}
 .ph{margin:10px;font-size:14px;color:#888}
 .fileinp{display:none}
 .arch td,.arch .op{opacity:.45}
@@ -113,11 +115,11 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 function tableHtml(title, key, rows) {
   let h = `<table>
     <tr><td colspan="5" class="band">${title}</td></tr>
-    <tr>${HEADER.map(c => `<th>${c}</th>`).join('')}</tr>`;
+    <tr>${HEADER.map(c => `<th>${c}</th>`).join('')}<th class="noprint"></th></tr>`;
   rows.forEach(r => {
     h += `<tr class="${r.archived ? 'arch' : ''}">` +
       r.cells.map((c, ci) => `<td contenteditable data-k="t:${key}:${r.id}:${ci}">${esc(c)}</td>`).join('') +
-      '</tr>';
+      `<td class="noprint"><button class="btn small" data-act="rmrow" data-k="t:${key}:${r.id}">Remove row</button></td></tr>`;
   });
   return h + '</table>';
 }
@@ -233,6 +235,15 @@ document.getElementById('sheet').addEventListener('click', e => {
   const [kind, id] = b.dataset.k.split(':');
   const item = kind === 'o' ? S.ops.find(x => x.id === id) : S.blank.find(x => x.id === id);
   if (item) { item.photo = ''; save(); render(); }
+});
+
+document.getElementById('sheet').addEventListener('click', e => {
+  const b = e.target.closest('[data-act="rmrow"]');
+  if (!b) return;
+  const [, key, id] = b.dataset.k.split(':');
+  const list = S[key];
+  const i = list.findIndex(x => x.id === id);
+  if (i >= 0 && confirm('Tanggalin ang row na ito?')) { list.splice(i, 1); save(); render(); }
 });
 
 document.getElementById('printBtn').addEventListener('click', () => window.print());
