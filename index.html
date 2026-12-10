@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yuval Trucking - Photobooth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 @page { size: 14in 8.5in landscape; margin: 0; }
 * { box-sizing: border-box; }
@@ -43,7 +45,9 @@ body { font-family: Arial, Helvetica, sans-serif; background: #e7e4dd; color: #1
 /* ---------- Layout B: Instax Square cards (72 x 86 mm) ---------- */
 .card { position: relative; width: 2.83in; height: 3.39in; background: #fbfbf8; padding: .195in .195in 0; box-shadow: 0 2px 6px rgba(0,0,0,.18); outline: 1px dashed rgba(0,0,0,.35); outline-offset: .05in; display: flex; flex-direction: column; }
 .img { position: relative; width: 2.44in; height: 2.44in; overflow: hidden; background: #d9d6cf; }
-.cap { flex: 1; display: flex; align-items: center; justify-content: center; font-family: 'Segoe Print', 'Comic Sans MS', 'Brush Script MT', cursive; font-size: 15px; text-align: center; padding: 0 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; font-family: 'Special Elite', 'Courier New', Courier, monospace; font-size: 13px; line-height: 1.35; letter-spacing: .02em; color: #2a2a2a; text-align: center; padding: 0 8px; overflow: hidden; word-break: break-word; outline: none; cursor: text; }
+.cap:focus { background: rgba(0,0,0,.03); }
+.cap:empty::before { content: 'Type caption'; color: #a8a398; font-style: italic; }
 
 /* ---------- Photo cell (shared) ---------- */
 .clip { position: absolute; inset: 0; overflow: hidden; background: #d9d6cf; }
@@ -52,6 +56,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #e7e4dd; color: #1
 
 @media print {
   .controls { display: none !important; }
+  .cap:empty::before { content: none; }
   body { background: #fff; }
   .sheet { margin: 0 auto; box-shadow: none; }
 }
@@ -66,11 +71,15 @@ body { font-family: Arial, Helvetica, sans-serif; background: #e7e4dd; color: #1
       <option value="instax">Instax Square Cards</option>
     </select>
   </div>
-  <div class="field">All 4 at once <input type="file" accept="image/*" multiple id="multiPick"></div>
+  <div class="field">All at once <input type="file" accept="image/*" multiple id="multiPick"></div>
   <div class="field">Photo 1 <input type="file" accept="image/*" data-slot="0"></div>
   <div class="field">Photo 2 <input type="file" accept="image/*" data-slot="1"></div>
   <div class="field">Photo 3 <input type="file" accept="image/*" data-slot="2"></div>
   <div class="field">Photo 4 <input type="file" accept="image/*" data-slot="3"></div>
+  <div class="field extra">Photo 5 <input type="file" accept="image/*" data-slot="4"></div>
+  <div class="field extra">Photo 6 <input type="file" accept="image/*" data-slot="5"></div>
+  <div class="field extra">Photo 7 <input type="file" accept="image/*" data-slot="6"></div>
+  <div class="field extra">Photo 8 <input type="file" accept="image/*" data-slot="7"></div>
   <div class="field">Filter
     <select id="filterSelect">
       <option value="none">Original</option>
@@ -84,22 +93,21 @@ body { font-family: Arial, Helvetica, sans-serif; background: #e7e4dd; color: #1
     </select>
   </div>
   <label class="opt">Background <input type="color" id="bgColor" value="#ffffff"></label>
-  <label class="opt" id="captionWrap" style="display:none">Caption <input type="text" id="captionText" value="" placeholder="Type a caption" maxlength="28"></label>
   <button id="printBtn">Print</button>
-  <small>Upload the photos (or pick all 4 at once). For each photo: Remove BG (best on plain backgrounds), Card color, Strength, − / + / Reset zoom. Drag a photo to move the crop; double-click to re-center. Print on legal paper in landscape at 100% scale, no margins, background graphics on. Cut along the dashed lines.</small>
+  <small>Upload a photo for each card (Photo 1 to 8 for Instax cards; Photo 1 to 4 for strips). "All at once" fills the slots in order. For each photo: Remove BG (best on plain backgrounds), Card color, Strength, − / + / Reset zoom. Drag a photo to move the crop; double-click to re-center. Print on legal paper in landscape at 100% scale, no margins, background graphics on. Click the caption area under each card to type its own caption. Cut along the dashed lines.</small>
 </div>
 
 <div class="sheet mode-strips" id="sheet"></div>
 
 <script>
-const SLOTS = 4;
+const SLOTS = 8;
 const photos = {};                                   // original photo data URLs
 const proc = {};                                     // background-removed PNG data URLs
-const zoom = { 0: 1, 1: 1, 2: 1, 3: 1 };
-const pos = { 0: { x: 50, y: 50 }, 1: { x: 50, y: 50 }, 2: { x: 50, y: 50 }, 3: { x: 50, y: 50 } };
-const removeOn = { 0: false, 1: false, 2: false, 3: false };
-const cardBg = { 0: '#ffffff', 1: '#ffffff', 2: '#ffffff', 3: '#ffffff' };
-const tolv = { 0: 40, 1: 40, 2: 40, 3: 40 };
+const zoom = {}, pos = {}, removeOn = {}, cardBg = {}, tolv = {};
+for (let s = 0; s < SLOTS; s++) {
+  zoom[s] = 1; pos[s] = { x: 50, y: 50 }; removeOn[s] = false; cardBg[s] = '#ffffff'; tolv[s] = 40;
+}
+const captions = Array(SLOTS).fill('');                  // one independent caption per card
 const FILTERS = {
   none: '', bw: 'grayscale(1) contrast(1.05)', sepia: 'sepia(.7) contrast(1.05)',
   warm: 'sepia(.25) saturate(1.3) brightness(1.05)', cool: 'saturate(.85) contrast(1.05) brightness(1.04) hue-rotate(10deg)',
@@ -116,7 +124,7 @@ function photoCell(slot, wrapClass) {
 function render() {
   const mode = document.getElementById('layoutSelect').value;
   sheet.className = 'sheet ' + (mode === 'strips' ? 'mode-strips' : 'mode-instax');
-  document.getElementById('captionWrap').style.display = mode === 'instax' ? '' : 'none';
+  document.querySelectorAll('.extra').forEach(f => { f.style.display = mode === 'instax' ? '' : 'none'; });
   sheet.innerHTML = '';
   if (mode === 'strips') {
     for (let c = 0; c < 3; c++) {
@@ -129,12 +137,13 @@ function render() {
       sheet.appendChild(s);
     }
   } else {
-    for (let c = 0; c < 8; c++) {
+    for (let c = 0; c < SLOTS; c++) {
       const card = document.createElement('div');
       card.className = 'card';
       card.innerHTML = `
-        <div class="img"><div class="pic" data-slot="${c % SLOTS}">PHOTO ${(c % SLOTS) + 1}</div></div>
-        <div class="cap">${escapeHtml(document.getElementById('captionText').value)}</div>`;
+        <div class="img"><div class="pic" data-slot="${c}">PHOTO ${c + 1}</div></div>
+        <div class="cap" contenteditable="true" spellcheck="false" data-cap="${c}"></div>`;
+      card.querySelector('.cap').textContent = captions[c];
       sheet.appendChild(card);
     }
   }
@@ -300,8 +309,18 @@ sheet.addEventListener('dblclick', e => {
 document.getElementById('layoutSelect').addEventListener('change', render);
 document.getElementById('filterSelect').addEventListener('change', () => { for (let s = 0; s < SLOTS; s++) applySlot(s); });
 document.getElementById('bgColor').addEventListener('input', applyBg);
-document.getElementById('captionText').addEventListener('input', e => {
-  document.querySelectorAll('.cap').forEach(c => { c.textContent = e.target.value; });
+sheet.addEventListener('input', e => {
+  const cap = e.target.closest('.cap');
+  if (cap) captions[+cap.dataset.cap] = cap.textContent;
+});
+sheet.addEventListener('keydown', e => {
+  if (e.target.closest('.cap') && e.key === 'Enter') e.preventDefault();
+});
+sheet.addEventListener('paste', e => {
+  if (!e.target.closest('.cap')) return;
+  e.preventDefault();
+  const text = (e.clipboardData || window.clipboardData).getData('text/plain').replace(/\s+/g, ' ');
+  document.execCommand('insertText', false, text);
 });
 document.getElementById('printBtn').addEventListener('click', () => window.print());
 
